@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piccoli's Rick-tionary - A Very Solubrious Trivia Game</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Italian Flag Banner -->
+  <div class="italian-banner">
+    <div class="flag-stripe green"></div>
+    <div class="flag-stripe white"></div>
+    <div class="flag-stripe red"></div>
+  </div>
+
+  <!-- Music Player -->
+  <div id="music-player" class="music-player">
+    <button id="music-toggle" class="music-toggle" title="That's Amore!">
+      <span class="music-icon">🎵</span>
+      <span class="music-label">Music</span>
+    </button>
+    <div id="music-menu" class="music-menu hidden">
+      <p class="music-title">La Musica</p>
+      <button class="music-choice" data-track="dean">Dean Martin</button>
+      <button class="music-choice" data-track="prima">Louis Prima</button>
+      <button class="music-choice" data-track="stop">Basta! (Stop)</button>
+    </div>
+  </div>
+
+  <!-- Hidden audio elements -->
+  <audio id="dean-audio" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="prima-audio" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="game-container">
+
+    <!-- Loading/Transition Screen -->
+    <section id="loading-screen" class="screen loading-screen">
+      <div class="loading-content">
+        <div class="loading-animation">
+          <div class="twirling-pasta">🍝</div>
+          <div class="dancing-mustache">🥸</div>
+          <div class="twirling-pasta delay">🍝</div>
+        </div>
+        <p id="loading-message" class="loading-message">Mangia, mangia...</p>
+      </div>
+    </section>
+
+    <!-- Start Screen -->
+    <section id="start-screen" class="screen active">
+      <div class="logo-container">
+        <div class="logo-circle">
+          <p class="logo-pre">Piccoli's New Collegiate</p>
+          <h1>Rick-tionary</h1>
+          <p class="subtitle">Trivia Game</p>
+        </div>
+      </div>
+      <p class="tagline">Of words and phrases</p>
+      <p class="sub-tagline">(As Useful as Tits on a Bull since 1954)</p>
+      <div class="menu-buttons">
+        <button id="solo-btn" class="btn btn-primary">Solo Mode</button>
+        <span class="btn-subtitle">For when the other choochs aren't around</span>
+        <button id="multiplayer-btn" class="btn btn-secondary">Multiplayer</button>
+        <span class="btn-subtitle">Gather the knuckleheads</span>
+      </div>
+      <p class="footer-joke">Does Pinocchio have a wooden ass? Then play already!</p>
+    </section>
+
+    <!-- Player Setup Screen (Multiplayer) -->
+    <section id="player-setup-screen" class="screen">
+      <div class="italian-header">
+        <span class="flag-mini">🇮🇹</span>
+        <h2>Who's Playing?</h2>
+        <span class="flag-mini">🇮🇹</span>
+      </div>
+      <p class="setup-subtitle">Round up the stunods</p>
+      <div class="player-input-container">
+        <input type="text" id="player-name-input" placeholder="Enter name (no Irishmen)" maxlength="20">
+        <button id="add-player-btn" class="btn btn-small">Add 'Em</button>
+      </div>
+      <ul id="player-list" class="player-list"></ul>
+      <p id="player-count-msg" class="info-text">Add at least 2 players to start (we're not animals)</p>
+      <div class="setup-buttons">
+        <button id="back-to-menu-btn" class="btn btn-text">← Back to the house</button>
+        <button id="start-multiplayer-btn" class="btn btn-primary" disabled>Andiamo!</button>
+      </div>
+    </section>
+
+    <!-- Game Screen -->
+    <section id="game-screen" class="screen">
+      <div class="game-header">
+        <div class="progress-info">
+          <span id="question-number">Question 1</span>
+          <span id="question-total">of 10</span>
+        </div>
+        <div id="current-player-display" class="current-player"></div>
+        <div id="score-display" class="score-display">
+          <span class="score-label">Points: </span><span id="current-score">0</span>
+        </div>
+      </div>
+
+      <div class="definition-card">
+        <p class="definition-label">Yo! What term matches this definition?</p>
+        <blockquote id="definition-text" class="definition-text">
+          Loading...
+        </blockquote>
+      </div>
+
+      <div id="answers-container" class="answers-container">
+        <button class="answer-btn" data-index="0"></button>
+        <button class="answer-btn" data-index="1"></button>
+        <button class="answer-btn" data-index="2"></button>
+        <button class="answer-btn" data-index="3"></button>
+      </div>
+
+      <div id="feedback-container" class="feedback-container hidden">
+        <p id="feedback-message" class="feedback-message"></p>
+        <p id="correct-answer-reveal" class="correct-answer-reveal"></p>
+        <button id="next-question-btn" class="btn btn-primary">Next Question</button>
+      </div>
+    </section>
+
+    <!-- Results Screen -->
+    <section id="results-screen" class="screen">
+      <div class="results-header">
+        <span class="trophy">🏆</span>
+        <h2 id="results-title">Finito!</h2>
+      </div>
+      <div id="winner-announcement" class="winner-announcement"></div>
+      <p id="results-subtitle" class="results-subtitle"></p>
+      <div id="final-scores" class="final-scores"></div>
+      <div class="results-buttons">
+        <button id="play-again-btn" class="btn btn-primary">Un'altra! (Play Again)</button>
+        <button id="main-menu-btn" class="btn btn-secondary">Back to the House</button>
+      </div>
+      <p class="results-footer">Now go do your nah nahs</p>
+    </section>
+
+  </div>
+
+  <!-- Decorative floating elements -->
+  <div class="floating-decorations">
+    <span class="floating-item pasta1">🍝</span>
+    <span class="floating-item flag1">🇮🇹</span>
+    <span class="floating-item pasta2">🍕</span>
+    <span class="floating-item wine1">🍷</span>
+  </div>
+
+  <!-- Confetti canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Idle nag message -->
+  <div id="idle-nag" class="idle-nag hidden">
+    Yo, Pat! I'm ready to pass out over here!
+  </div>
+
+  <!-- Konami code easter egg overlay -->
+  <div id="konami-celebration" class="konami-celebration hidden">
+    <div class="konami-text">🇮🇹 YO, PAT! 🇮🇹</div>
+    <div class="konami-subtext">You found the secret! Now go make some tea.</div>
+    <button id="konami-dismiss" class="konami-dismiss">Basta!</button>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
